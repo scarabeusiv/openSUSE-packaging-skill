@@ -309,8 +309,10 @@ case_ gate-fails     3 "devel:a/due  UNKNOWN autoforward-gate.sh: UNREADABLE" \
 
 echo "--- your own devel request"
 case_ not-landed     0 "NOT-LANDED 2001 review" : devel:a pend
-case_ older-pending  0 "devel:a/fwd  FORWARDED" \
+case_ older-pending  0 "NOT-LANDED 1999 review" \
   'coll "$(req 1999 tester review 2026-10-01T08:00:00 $h:tester:spark x "" tester devel:a fwd)" "$(req 2000 tester accepted 2026-10-15T09:00:00 $h:tester:spark x "" maint devel:a fwd)" > search/own-devel:a-fwd' devel:a fwd
+case_ older-declined  4 "devel:a/due  DUE" \
+  'coll "$(req 1999 tester declined 2026-10-01T08:00:00 $h:tester:spark x no maint devel:a due)" "$(req 2000 tester accepted 2026-10-15T09:00:00 $h:tester:spark x "" maint devel:a due)" > search/own-devel:a-due' devel:a due
 case_ devel-declined 4 "DEVEL-DECLINED 2001 by maint: no" \
   'coll "$(req 2001 tester declined 2026-10-17T08:00:00 $h:tester:spark x no maint devel:a pend)" > search/own-devel:a-pend' devel:a pend
 
